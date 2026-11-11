@@ -315,12 +315,21 @@
     var p=document.getElementById('pin').value.trim(); if(!p) return;
     document.getElementById('loginErr').textContent='';
     rpc('login_puerta',{p_pin:p}).then(function(r){
-      if(r&&r.ok&&r.role==='admin'){ PIN=p; ROLE=r.role; startApp(); }
+      if(r&&r.ok&&r.role==='admin'){ PIN=p; ROLE=r.role; try{ localStorage.setItem('chez_paula_pin', p); }catch(e){} startApp(); }
       else if(r&&r.ok&&r.role==='puerta'){ document.getElementById('loginErr').textContent='Ese PIN es solo para la puerta. Entrá a la boletería.'; }
       else document.getElementById('loginErr').textContent='PIN incorrecto.';
     }).catch(function(){ document.getElementById('loginErr').textContent='Error de conexión.'; });
   }
-  document.getElementById('logout').onclick=function(){ location.reload(); };
+  document.getElementById('logout').onclick=function(){ try{ localStorage.removeItem('chez_paula_pin'); }catch(e){} location.reload(); };
+  (function tryAutoLogin(){
+    var sp=''; try{ sp=localStorage.getItem('chez_paula_pin')||''; }catch(e){}
+    if(!sp) return;
+    var lg=document.getElementById('login'); if(lg) lg.style.display='none';
+    rpc('login_puerta',{p_pin:sp}).then(function(r){
+      if(r&&r.ok&&r.role==='admin'){ PIN=sp; ROLE='admin'; startApp(); }
+      else { try{ localStorage.removeItem('chez_paula_pin'); }catch(e){} if(lg) lg.style.display=''; }
+    }).catch(function(){ if(lg) lg.style.display=''; });
+  })();
   function startApp(){
     document.getElementById('login').style.display='none';
     var now=new Date(); CY=now.getFullYear(); CM=now.getMonth()+1;
