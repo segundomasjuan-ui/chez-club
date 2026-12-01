@@ -1,0 +1,61 @@
+/* Chez Club — brand asset classes (generado). Rutas relativas a este archivo: funcionan desde cualquier página que enlace styles.css.
+   Logotipos: archivos maestros PNG — nunca reconstruir con texto. Rosa francés: nunca en logos, corazón ni tramas (reservado a detalles chicos). */
+.cc-asset{background-repeat:no-repeat;background-position:center;background-size:contain}
+
+/* Logotipos — chezclub = "Chez" + CLUB · chez = solo "Chez" · c = monograma */
+.cc-logo-chezclub-cereza{background-image:url("../assets/logos/chezclub-cereza.png");aspect-ratio:1688/832}
+.cc-logo-chezclub-crudo-lino{background-image:url("../assets/logos/chezclub-crudo-lino.png");aspect-ratio:1688/832}
+.cc-logo-chezclub-champagne{background-image:url("../assets/logos/chezclub-champagne.png");aspect-ratio:1688/832}
+.cc-logo-chez-cereza{background-image:url("../assets/logos/chez-cereza.png");aspect-ratio:1594/832}
+.cc-logo-chez-crudo-lino{background-image:url("../assets/logos/chez-crudo-lino.png");aspect-ratio:1594/832}
+.cc-logo-chez-champagne{background-image:url("../assets/logos/chez-champagne.png");aspect-ratio:1594/832}
+.cc-logo-c-cereza{background-image:url("../assets/logos/c-cereza.png");aspect-ratio:838/832}
+.cc-logo-c-crudo-lino{background-image:url("../assets/logos/c-crudo-lino.png");aspect-ratio:838/832}
+.cc-logo-c-champagne{background-image:url("../assets/logos/c-champagne.png");aspect-ratio:838/832}
+
+/* Corazón — símbolo lineal derivado de la identidad (referencia a "Cartas") */
+.cc-heart-champagne{background-image:url("../assets/ornaments/corazon-champagne.png");aspect-ratio:1600/766}
+.cc-heart-crudo-lino{background-image:url("../assets/ornaments/corazon-crudo-lino.png");aspect-ratio:1600/766}
+.cc-heart-cereza{background-image:url("../assets/ornaments/corazon-cereza.png");aspect-ratio:1600/766}
+.cc-heart-terciopelo{background-image:url("../assets/ornaments/corazon-terciopelo.png");aspect-ratio:1600/766}
+
+/* Tramas — artboard 16:9 completo (cover). Trama 2 es un ornamento central (contain). */
+.cc-trama-1-perlado{background-image:url("../assets/patterns/trama-1-perlado.png");background-size:cover;background-position:center;background-repeat:no-repeat}
+.cc-trama-1-cereza{background-image:url("../assets/patterns/trama-1-cereza.png");background-size:cover;background-position:center;background-repeat:no-repeat}
+.cc-trama-1-terciopelo{background-image:url("../assets/patterns/trama-1-terciopelo.png");background-size:cover;background-position:center;background-repeat:no-repeat}
+.cc-trama-1-champagne{background-image:url("../assets/patterns/trama-1-champagne.png");background-size:cover;background-position:center;background-repeat:no-repeat}
+.cc-trama-2-perlado{background-image:url("../assets/patterns/trama-2-perlado.png");background-size:contain;background-position:center;background-repeat:no-repeat}
+.cc-trama-2-cereza{background-image:url("../assets/patterns/trama-2-cereza.png");background-size:contain;background-position:center;background-repeat:no-repeat}
+.cc-trama-2-terciopelo{background-image:url("../assets/patterns/trama-2-terciopelo.png");background-size:contain;background-position:center;background-repeat:no-repeat}
+.cc-trama-2-champagne{background-image:url("../assets/patterns/trama-2-champagne.png");background-size:contain;background-position:center;background-repeat:no-repeat}
+.cc-trama-3-perlado{background-image:url("../assets/patterns/trama-3-perlado.png");background-size:cover;background-position:center;background-repeat:no-repeat}
+.cc-trama-3-cereza{background-image:url("../assets/patterns/trama-3-cereza.png");background-size:cover;background-position:center;background-repeat:no-repeat}
+.cc-trama-3-terciopelo{background-image:url("../assets/patterns/trama-3-terciopelo.png");background-size:cover;background-position:center;background-repeat:no-repeat}
+.cc-trama-3-champagne{background-image:url("../assets/patterns/trama-3-champagne.png");background-size:cover;background-position:center;background-repeat:no-repeat}
+.cc-trama-4-perlado{background-image:url("../assets/patterns/trama-4-perlado.png");background-size:cover;background-position:center;background-repeat:no-repeat}
+.cc-trama-4-cereza{background-image:url("../assets/patterns/trama-4-cereza.png");background-size:cover;background-position:center;background-repeat:no-repeat}
+.cc-trama-4-terciopelo{background-image:url("../assets/patterns/trama-4-terciopelo.png");background-size:cover;background-position:center;background-repeat:no-repeat}
+.cc-trama-4-champagne{background-image:url("../assets/patterns/trama-4-champagne.png");background-size:cover;background-position:center;background-repeat:no-repeat}
+.cc-trama-5-perlado{background-image:url("../assets/patterns/trama-5-perlado.png");background-size:cover;background-position:center;background-repeat:no-repeat}
+.cc-trama-5-cereza{background-image:url("../assets/patterns/trama-5-cereza.png");background-size:cover;background-position:center;background-repeat:no-repeat}
+.cc-trama-5-terciopelo{background-image:url("../assets/patterns/trama-5-terciopelo.png");background-size:cover;background-position:center;background-repeat:no-repeat}
+.cc-trama-5-champagne{background-image:url("../assets/patterns/trama-5-champagne.png");background-size:cover;background-position:center;background-repeat:no-repeat}
+
+/* Tramas en módulo repetible (3, 4 y 5). Escala con --cc-tile-size. */
+.cc-tile-3-perlado{background-image:url("../assets/patterns/tiles/trama-3-perlado.png");background-repeat:repeat;background-size:var(--cc-tile-size,235px) auto;background-position:center top}
+.cc-tile-3-cereza{background-image:url("../assets/patterns/tiles/trama-3-cereza.png");background-repeat:repeat;background-size:var(--cc-tile-size,235px) auto;background-position:center top}
+.cc-tile-3-terciopelo{background-image:url("../assets/patterns/tiles/trama-3-terciopelo.png");background-repeat:repeat;background-size:var(--cc-tile-size,235px) auto;background-position:center top}
+.cc-tile-3-champagne{background-image:url("../assets/patterns/tiles/trama-3-champagne.png");background-repeat:repeat;background-size:var(--cc-tile-size,235px) auto;background-position:center top}
+.cc-tile-4-perlado{background-image:url("../assets/patterns/tiles/trama-4-perlado.png");background-repeat:repeat;background-size:var(--cc-tile-size,238px) auto;background-position:center top}
+.cc-tile-4-cereza{background-image:url("../assets/patterns/tiles/trama-4-cereza.png");background-repeat:repeat;background-size:var(--cc-tile-size,238px) auto;background-position:center top}
+.cc-tile-4-terciopelo{background-image:url("../assets/patterns/tiles/trama-4-terciopelo.png");background-repeat:repeat;background-size:var(--cc-tile-size,238px) auto;background-position:center top}
+.cc-tile-4-champagne{background-image:url("../assets/patterns/tiles/trama-4-champagne.png");background-repeat:repeat;background-size:var(--cc-tile-size,238px) auto;background-position:center top}
+.cc-tile-5-perlado{background-image:url("../assets/patterns/tiles/trama-5-perlado.png");background-repeat:repeat;background-size:var(--cc-tile-size,357px) auto;background-position:center top}
+.cc-tile-5-cereza{background-image:url("../assets/patterns/tiles/trama-5-cereza.png");background-repeat:repeat;background-size:var(--cc-tile-size,357px) auto;background-position:center top}
+.cc-tile-5-terciopelo{background-image:url("../assets/patterns/tiles/trama-5-terciopelo.png");background-repeat:repeat;background-size:var(--cc-tile-size,357px) auto;background-position:center top}
+.cc-tile-5-champagne{background-image:url("../assets/patterns/tiles/trama-5-champagne.png");background-repeat:repeat;background-size:var(--cc-tile-size,357px) auto;background-position:center top}
+
+/* Texturas — fondos rojizos con grano (manual pp. 35–36). Cubren el contenedor. */
+.cc-texture-1{background:#710912 url("../assets/textures/textura-1.jpg") center/cover no-repeat}
+.cc-texture-2{background:#8C403C url("../assets/textures/textura-2.jpg") center/cover no-repeat}
+.cc-texture-3{background:#710D0E url("../assets/textures/textura-3.jpg") center/cover no-repeat}

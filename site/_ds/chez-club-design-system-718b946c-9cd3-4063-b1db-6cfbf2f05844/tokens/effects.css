@@ -1,0 +1,32 @@
+/* Chez Club — elevation, motion, z-index (propuesta digital)
+   Superficies planas: la profundidad viene del color (terciopelo más hondo), no de sombras.
+   Movimiento: fundidos suaves y puntuales, sin rebotes. */
+:root{
+  --shadow-none:none;
+  --shadow-raised:0 18px 40px -22px rgba(20,0,0,.75);
+  --shadow-overlay:0 40px 100px -20px rgba(20,0,0,.85);
+  --shadow-inverse:0 18px 40px -18px rgba(20,0,0,.6);
+
+  --protection-bottom:linear-gradient(180deg,rgba(36,0,0,0) 0%,rgba(36,0,0,.55) 55%,rgba(36,0,0,.92) 100%); /* @kind other */
+  --protection-top:linear-gradient(0deg,rgba(36,0,0,0) 0%,rgba(36,0,0,.7) 100%); /* @kind other */
+
+  --ease-velvet:cubic-bezier(.22,.61,.36,1); /* @kind other */
+  --ease-curtain:cubic-bezier(.65,0,.35,1); /* @kind other */
+  --dur-fast:160ms; /* @kind other */
+  --dur-base:240ms; /* @kind other */
+  --dur-slow:480ms; /* @kind other */
+  --dur-reveal:900ms; /* @kind other */
+
+  --pattern-opacity-ambient:.16; /* @kind other */
+  --pattern-opacity-feature:.32; /* @kind other */
+
+  --z-base:0; /* @kind other */
+  --z-header:100; /* @kind other */
+  --z-overlay:1000; /* @kind other */
+  --z-toast:1100; /* @kind other */
+  --z-tooltip:1200; /* @kind other */
+}
+[data-theme="light"]{
+  --shadow-raised:0 18px 40px -24px rgba(83,0,1,.35);
+  --shadow-overlay:0 40px 100px -24px rgba(83,0,1,.45);
+}

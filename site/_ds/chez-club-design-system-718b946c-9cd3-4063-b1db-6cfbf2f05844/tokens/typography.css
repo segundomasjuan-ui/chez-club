@@ -1,0 +1,50 @@
+/* Chez Club — typography tokens
+   Familias del manual: Altesse Std Regular (caligráfica, expresiva) + Optima (funcional).
+   La escala de tamaños es una propuesta digital: el manual no define tamaños web. */
+:root{
+  --font-script:"Altesse Std","Optima",serif; /* no sustituir por una script genérica */
+  --font-sans:"Optima","Optima nova","Candara","Segoe UI",sans-serif;
+
+  --weight-regular:400;
+  --weight-medium:500;
+  --weight-bold:700;
+
+  /* Display — Altesse Std, frases breves */
+  --text-display-xl:128px;
+  --text-display-l:96px;
+  --text-display-m:72px;
+  --text-display-s:48px;
+
+  /* Títulos — Optima */
+  --text-h1:52px;
+  --text-h2:38px;
+  --text-h3:28px;
+  --text-h4:21px;
+
+  /* Lectura y datos — Optima */
+  --text-body-l:19px;
+  --text-body:16px;
+  --text-body-s:14px;
+  --text-caption:13px;
+  --text-label:13px;   /* botones, navegación — MAYÚSCULAS espaciadas */
+  --text-eyebrow:12px; /* antetítulos — MAYÚSCULAS muy espaciadas */
+  --text-micro:11px;   /* tags y badges */
+
+  --leading-display:1.0;
+  --leading-tight:1.1;
+  --leading-snug:1.25;
+  --leading-normal:1.5;
+  --leading-relaxed:1.65;
+
+  --tracking-none:0;
+  --tracking-heading:0.005em;
+  --tracking-caps:0.18em;
+  --tracking-eyebrow:0.28em;
+  --tracking-wide:0.36em;
+
+  /* Roles semánticos */
+  --type-display-family:var(--font-script);
+  --type-heading-family:var(--font-sans);
+  --type-body-family:var(--font-sans);
+  --type-label-family:var(--font-sans);
+}

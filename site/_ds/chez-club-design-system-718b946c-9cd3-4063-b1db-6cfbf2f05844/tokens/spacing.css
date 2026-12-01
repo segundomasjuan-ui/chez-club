@@ -1,0 +1,37 @@
+/* Chez Club — spacing, layout, radius, border tokens (propuesta digital; el manual no los define) */
+:root{
+  --space-0:0;
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:24px;
+  --space-6:32px;
+  --space-7:48px;
+  --space-8:64px;
+  --space-9:96px;
+  --space-10:128px;
+  --space-11:176px;
+
+  --container-max:1200px;
+  --container-narrow:760px;
+  --page-margin:clamp(24px,6vw,96px);
+  --gutter:24px;
+  --header-height:84px;
+  --section-gap:clamp(96px,12vw,176px);
+
+  /* Esquinas rectas: Art Déco sobrio, nada tecnológico ni redondeado */
+  --radius-none:0;
+  --radius-circle:50%;
+
+  --border-hair:1px;
+  --border-thick:2px;
+  --frame-gap:5px;    /* separación entre filetes de un marco doble */
+  --frame-inset:14px; /* marco perimetral dentro de una pieza */
+
+  --control-height-sm:38px;
+  --control-height-md:48px;
+  --control-height-lg:58px;
+  --field-height:52px;
+  --hit-min:44px;
+}

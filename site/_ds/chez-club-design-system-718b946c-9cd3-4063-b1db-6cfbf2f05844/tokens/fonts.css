@@ -1,0 +1,18 @@
+/* Chez Club — webfonts
+   ALTESSE STD (Typofonderie): archivo DEMO "try-out" — solo evaluación y pruebas internas.
+   Para producción se necesita la licencia web completa.
+
+   OPTIMA — los archivos recibidos tienen problemas:
+   · Optima-Regular.ttf / Optima-Bold.ttf (AG Baltia, 1991) mapean Latin-1 a glifos cirílicos
+     (Á→Б, Ú→Ъ, ñ→с; ¿ ¡ vacíos). Se usan SOLO para ASCII y puntuación general (unicode-range);
+     las letras acentuadas caen en Optima Medium (Adobe), que está completa.
+   · Optima-Bold.ttf no se declara: su mezcla con acentos Medium se nota. font-weight 700 se sintetiza.
+   · Optima_Italic.ttf original es rechazado por el navegador; se usa una re-exportación reparada
+     (Optima-Italic-repaired.otf). Sin Bold Italic.
+   Reemplazar por archivos licenciados completos (p. ej. Optima nova / Optima LT Pro) cuando estén. */
+@font-face{font-family:"Altesse Std";src:url("../fonts/AltesseStd-DEMO-Regular38pt.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+
+@font-face{font-family:"Optima";src:url("../fonts/Optima-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0020-007E,U+2010-2027,U+2030-203A}
+@font-face{font-family:"Optima";src:url("../fonts/Optima-Medium.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+00A0-024F,U+02C6-02DD,U+2044,U+20AC,U+2122}
+@font-face{font-family:"Optima";src:url("../fonts/Optima-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Optima";src:url("../fonts/Optima-Italic-repaired.otf") format("opentype");font-weight:400;font-style:italic;font-display:swap}

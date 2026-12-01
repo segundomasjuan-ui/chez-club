@@ -1,0 +1,31 @@
+/* Chez Club — feedback: Dialog, Toast, Tooltip */
+.cc-dialog-scrim{position:fixed;inset:0;z-index:var(--z-overlay);display:flex;align-items:center;justify-content:center;padding:24px;background:var(--scrim);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:cc-fade var(--dur-slow) var(--ease-velvet)}
+.cc-dialog{position:relative;box-sizing:border-box;width:100%;max-height:calc(100vh - 48px);overflow:auto;padding:52px 48px 44px;background:var(--surface-overlay);color:var(--text-primary);border:1px solid var(--border-strong);outline:1px solid var(--border-strong);outline-offset:-8px;box-shadow:var(--shadow-overlay);text-align:center;animation:cc-rise var(--dur-slow) var(--ease-velvet)}
+.cc-dialog--start{text-align:left}
+.cc-dialog__close{position:absolute!important;top:16px;right:16px}
+.cc-dialog__ornament{display:block!important;margin:0 auto 22px}
+.cc-dialog--start .cc-dialog__ornament{margin-left:0}
+.cc-dialog__eyebrow{margin-bottom:12px}
+.cc-dialog__title{margin:0 0 16px;font-family:var(--font-sans);font-weight:400;font-size:var(--text-h3);line-height:1.2;text-wrap:balance}
+.cc-dialog__body{font-size:var(--text-body);line-height:1.6;color:var(--text-secondary);text-wrap:pretty}
+.cc-dialog__actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+.cc-dialog--start .cc-dialog__actions{justify-content:flex-start}
+@media (max-width:560px){.cc-dialog{padding:48px 24px 32px}}
+
+.cc-toast{box-sizing:border-box;display:flex;align-items:flex-start;gap:14px;width:min(420px,calc(100vw - 32px));padding:16px 14px 16px 18px;background:var(--surface-inverse);color:var(--text-inverse);box-shadow:var(--shadow-inverse);font-family:var(--font-sans);animation:cc-rise var(--dur-slow) var(--ease-velvet)}
+.cc-toast--floating{position:fixed;left:50%;bottom:24px;z-index:var(--z-toast);translate:-50% 0}
+.cc-toast__icon{flex:none;margin-top:1px;color:var(--text-inverse-accent)}
+.cc-toast__content{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cc-toast__title{font-weight:500;font-size:15px;line-height:1.35}
+.cc-toast__msg{font-size:var(--text-body-s);line-height:1.45;color:var(--text-inverse-muted)}
+.cc-toast__close{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin:-4px 0 0;padding:0;background:none;border:0;color:var(--text-inverse);cursor:pointer}
+.cc-toast__close:focus-visible{outline:1px solid var(--text-inverse-accent);outline-offset:1px}
+.cc-toast .cc-btn--link{color:var(--text-inverse);border-bottom-color:var(--text-inverse-accent);font-size:11px;align-self:center}
+
+.cc-tooltip-wrap{position:relative;display:inline-flex}
+.cc-tooltip{position:absolute;left:50%;bottom:calc(100% + 10px);z-index:var(--z-tooltip);padding:8px 12px;background:var(--surface-inverse);color:var(--text-inverse);font-family:var(--font-sans);font-size:12px;line-height:1.3;letter-spacing:.03em;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,4px);transition:opacity var(--dur-fast) var(--ease-velvet),transform var(--dur-fast) var(--ease-velvet)}
+.cc-tooltip--bottom{bottom:auto;top:calc(100% + 10px);transform:translate(-50%,-4px)}
+.cc-tooltip-wrap:hover .cc-tooltip,.cc-tooltip-wrap:focus-within .cc-tooltip,.cc-tooltip.is-open{opacity:1;transform:translate(-50%,0)}
+
+@keyframes cc-fade{from{opacity:0}to{opacity:1}}
+@keyframes cc-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}

@@ -1,0 +1,133 @@
+/* Chez Club — color tokens
+   1) Primitivos: los seis colores del Manual de marca (BoBo Studio, marzo 2025).
+   2) Derivados: mezclas entre primitivos para uso digital (adaptación; no figuran en el manual).
+   3) Semánticos: tema oscuro "Noche" por defecto (:root) y tema claro "Perlado" ([data-theme="light"]).
+   Reglas del manual: nunca Rojo cereza sobre Bordo terciopelo (1.4:1) ni al revés.
+   Champagne, Cereza y Crudo lino no se usan como fondo de una pieza.
+   Rosa francés (decisión de marca, nov 2026): solo detalles y textos chicos — puntos de estado, filetes cortos,
+   separadores, notas. Nunca títulos, display, logos, tramas, ornamentos, marcos, fondos ni botones. */
+:root{
+  /* — Primitivos (manual) — */
+  --color-pearl:#F1DED0;       /* Blanco perlado · 241 222 208 */
+  --color-linen:#E8CFB8;       /* Crudo lino · 232 207 184 */
+  --color-champagne:#D29A6B;   /* Dorado champagne · 210 154 107 */
+  --color-velvet:#530001;      /* Bordo terciopelo · 83 0 1 */
+  --color-cherry:#7C001E;      /* Rojo cereza · 124 0 30 */
+  --color-french-rose:#E05584; /* Rosa francés · 224 85 132 — solo detalles · 4.2:1 sobre terciopelo (texto ≥ 24px) · 2.8:1 sobre perlado (decorativo) */
+
+  /* — Derivados (mezclas de primitivos) — */
+  --color-velvet-night:#240000;   /* terciopelo 43% sobre negro: scrims, sombras */
+  --color-velvet-deep:#380001;    /* terciopelo 68% sobre negro: superficie hundida, footer, diálogos */
+  --color-velvet-raised:#5E100F;  /* terciopelo 93% + perlado 7%: superficie elevada, hover de filas */
+  --color-pearl-mute:#C29B92;     /* perlado 70% + terciopelo 30%: texto atenuado sobre oscuro · 6.1:1 */
+  --color-champagne-line:#AC6C4B; /* champagne 70% + terciopelo 30%: borde de controles sobre oscuro · 3.7:1 */
+  --color-champagne-hair:#863E2B; /* champagne 40% + terciopelo 60%: filete decorativo sobre oscuro */
+  --color-velvet-mute:#7B3835;    /* terciopelo 75% + perlado 25%: texto secundario sobre claro · 6.6:1 */
+  --color-velvet-line:#9A645E;    /* terciopelo 55% + perlado 45%: borde de controles sobre claro · 3.7:1 */
+  --color-champagne-tint:#DEB593; /* champagne 60% + perlado 40%: filete decorativo sobre claro */
+  --color-rose-light:#E36A8F;     /* rosa francés 85% + perlado 15%: texto chico de detalle sobre oscuro · 4.9:1 */
+
+  /* — Alias propuestos en DESIGN.md (se mantienen por compatibilidad) — */
+  --color-background-primary:var(--color-velvet);
+  --color-background-light:var(--color-pearl);
+  --color-text-on-dark:var(--color-pearl);
+  --color-text-on-light:var(--color-velvet);
+  --color-accent:var(--color-champagne);
+  --color-accent-warm:var(--color-champagne);
+
+  /* — Semánticos · tema Noche (por defecto) — */
+  --surface-page:var(--color-velvet);
+  --surface-sunken:var(--color-velvet-deep);
+  --surface-raised:var(--color-velvet-raised);
+  --surface-overlay:var(--color-velvet-deep);
+  --surface-inverse:var(--color-pearl);
+  --scrim:rgba(36,0,0,.78);
+
+  --text-primary:var(--color-pearl);
+  --text-secondary:var(--color-linen);
+  --text-muted:var(--color-pearl-mute);
+  --text-accent:var(--color-champagne);       /* 6.3:1 — eyebrows, datos, links */
+  --text-expressive:var(--color-champagne); /* 6.3:1 — display, Altesse, momentos expresivos */
+  --text-inverse:var(--color-velvet);
+  --text-inverse-muted:var(--color-velvet-mute);
+  --text-inverse-accent:var(--color-cherry);
+  --text-error:var(--color-pearl); /* siempre con ícono + mensaje */
+  --text-detail:var(--color-rose-light); /* rosa: solo textos chicos de detalle (cupos, notas) · 4.9:1 */
+  --accent-detail:var(--color-french-rose); /* rosa: puntos de estado, filetes cortos, separadores — nunca áreas grandes */
+
+  --border-subtle:var(--color-champagne-hair);   /* filetes y divisores decorativos */
+  --border-default:var(--color-champagne-line);  /* bordes de inputs, cards interactivas */
+  --border-strong:var(--color-champagne);        /* hover, marcos, filetes dobles */
+  --border-error:var(--color-pearl);
+
+  --focus-ring:var(--color-pearl);
+  --link:var(--color-champagne);
+  --link-hover:var(--color-pearl);
+
+  --action-primary-bg:var(--color-pearl);
+  --action-primary-fg:var(--color-velvet);
+  --action-primary-bg-hover:var(--color-linen);
+  --action-primary-bg-active:var(--color-champagne);
+  --action-secondary-fg:var(--color-pearl);
+  --action-secondary-border:var(--color-champagne);
+  --action-secondary-bg-hover:rgba(210,154,107,.14);
+  --action-secondary-bg-active:rgba(210,154,107,.24);
+  --action-ghost-bg-hover:rgba(241,222,208,.08);
+
+  --control-bg:transparent;
+  --control-bg-hover:rgba(241,222,208,.04);
+  --control-checked-bg:var(--color-champagne);
+  --control-checked-fg:var(--color-velvet);
+  --control-placeholder:var(--color-pearl-mute);
+
+  --pattern-tone:champagne; /* @kind other */
+}
+
+/* — Semánticos · tema Perlado (claro) — */
+[data-theme="light"]{
+  --surface-page:var(--color-pearl);
+  --surface-sunken:var(--color-linen);
+  --surface-raised:var(--color-pearl);
+  --surface-overlay:var(--color-pearl);
+  --surface-inverse:var(--color-velvet);
+  --scrim:rgba(56,0,1,.55);
+
+  --text-primary:var(--color-velvet);
+  --text-secondary:var(--color-velvet-mute);
+  --text-muted:var(--color-velvet-mute);
+  --text-accent:var(--color-cherry);       /* 8.6:1 */
+  --text-expressive:var(--color-cherry);
+  --text-inverse:var(--color-pearl);
+  --text-inverse-muted:var(--color-pearl-mute);
+  --text-inverse-accent:var(--color-champagne);
+  --text-error:var(--color-cherry);
+  --text-detail:var(--color-cherry); /* el rosa no llega a contraste de texto sobre perlado (2.8:1) */
+  --accent-detail:var(--color-french-rose); /* solo decorativo sobre perlado */
+
+  --border-subtle:var(--color-champagne-tint);
+  --border-default:var(--color-velvet-line);
+  --border-strong:var(--color-velvet);
+  --border-error:var(--color-cherry);
+
+  --focus-ring:var(--color-cherry);
+  --link:var(--color-cherry);
+  --link-hover:var(--color-velvet);
+
+  --action-primary-bg:var(--color-velvet);
+  --action-primary-fg:var(--color-pearl);
+  --action-primary-bg-hover:var(--color-cherry);
+  --action-primary-bg-active:var(--color-velvet-deep);
+  --action-secondary-fg:var(--color-velvet);
+  --action-secondary-border:var(--color-velvet);
+  --action-secondary-bg-hover:rgba(83,0,1,.06);
+  --action-secondary-bg-active:rgba(83,0,1,.12);
+  --action-ghost-bg-hover:rgba(83,0,1,.05);
+
+  --control-bg:transparent;
+  --control-bg-hover:rgba(83,0,1,.03);
+  --control-checked-bg:var(--color-velvet);
+  --control-checked-fg:var(--color-pearl);
+  --control-placeholder:var(--color-velvet-mute);
+
+  --pattern-tone:cereza; /* @kind other */
+}
