@@ -405,6 +405,7 @@
               <sc-for list="{{ nights }}" as="nt" hint-placeholder-count="4">
                 <x-import component-from-global-scope="ChezClubDesignSystem_718b94.Tag" selected="{{ nt.sel }}" on-click="{{ nt.pick }}" hint-size="96px,36px">{{ nt.short }}</x-import>
               </sc-for>
+              <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary);cursor:pointer">Otra fecha<input type="date" value="{{ customDate }}" min="{{ todayIso }}" onChange="{{ setCustomDate }}" style="background:var(--color-velvet-raised);color:var(--color-champagne);border:1px solid var(--color-champagne);border-radius:10px;padding:8px 12px;font:inherit;color-scheme:dark"></label>
             </div>
           </div>
           <x-import component-from-global-scope="ChezClubDesignSystem_718b94.Stepper" label="Personas" value="{{ personas }}" min="{{ 1 }}" max="{{ 10 }}" on-change="{{ setPersonas }}" unit="{{ personasUnit }}" hint-size="100%,86px"></x-import>
@@ -965,7 +966,7 @@ class Component extends DCLogic {
   state = {
     scrolled: false, cur: 'inicio', menu: false, reduce: false,
     narrow: !!(window.matchMedia && window.matchMedia('(max-width: 720px)').matches),
-    mesa: 1, noche: 0, personas: 6,
+    mesa: 1, noche: 0, personas: 6, custom: '',
     idx: -1, playing: false, loading: false, started: false, pos: 0, dur: 0, side: 'A', seeking: false, radioErr: '', radioIn: false,
     song: '', artist: '', songErr: '', songStatus: 'idle', sentSong: '', sentArtist: ''
   };
@@ -1281,7 +1282,7 @@ class Component extends DCLogic {
     const hero = p.hero || 'trama';
     const deck = p.tocadiscos || 'plato';
     const cal = this.cal, nights = cal.list, first = nights[0];
-    const night = nights[s.noche] || first;
+    const night = s.custom ? new Date(s.custom + 'T12:00:00') : (nights[s.noche] || first);
     const m = MESAS[s.mesa] || MESAS[1];
     const tb = (n) => {
       const sel = s.mesa === n;
@@ -1381,7 +1382,10 @@ class Component extends DCLogic {
       c80: money(m.precio * 0.8),
       c70: money(m.precio * 0.7),
       c50: money(m.precio * 0.5),
-      nights: nights.map((d, i) => ({ short: shortDate(d), sel: i === s.noche, pick: () => this.setState({ noche: i }) })),
+      nights: nights.map((d, i) => ({ short: shortDate(d), sel: !s.custom && i === s.noche, pick: () => this.setState({ noche: i, custom: '' }) })),
+      customDate: s.custom,
+      setCustomDate: (e) => this.setState({ custom: (e && e.target ? e.target.value : e) || '' }),
+      todayIso: isoOf(new Date()),
       personas: pers,
       setPersonas: (v) => this.setState({ personas: v }),
       personasUnit: (v) => (v === 1 ? 'persona' : 'personas'),
