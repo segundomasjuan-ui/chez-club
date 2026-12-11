@@ -797,7 +797,7 @@
   function loadPrevias(){ rpc('get_previas',{p_pin:PIN,p_fecha:CUR}).then(function(res){ if(res.ok){ PREVIAS=res.previas||[]; drawPrevias(); loadTotales(); } }); }
   function tipoBadgeP(t){ if(t!=='influencer'&&t!=='marca') return ''; return ' <span class="tipo '+t+'">'+(t==='influencer'?'Influencer':'Marca')+'</span>'; }
   function drawPrevias(){
-    var box=document.getElementById('previaList'); if(!box) return; box.innerHTML='';
+    var box=document.getElementById('previaList'); if(!box) return; var _openPv={}; box.querySelectorAll('.pv.open').forEach(function(x){ var id=x.getAttribute('data-pid'); if(id) _openPv[id]=1; }); box.innerHTML='';
     if(!PREVIAS.length){ box.innerHTML='<div class="empty">No hay previas cargadas.</div>'; return; }
     var q=(document.getElementById('pvSearch')||{value:''}).value.trim().toLowerCase();
     var shown=PREVIAS.filter(function(p){ if(!q) return true;
@@ -806,7 +806,7 @@
     });
     if(!shown.length){ box.innerHTML='<div class="empty">Sin resultados.</div>'; return; }
     shown.forEach(function(p){
-      var d=document.createElement('div'); d.className='pv'+(q?' open':'');
+      var d=document.createElement('div'); d.setAttribute('data-pid',p.id); d.className='pv'+((q||_openPv[p.id])?' open':'');
       var guests=(p.invitados||[]).map(function(g){
         return '<div class="pvg'+(g.llego?' in':'')+'" data-gid="'+g.id+'"><div class="info"><div class="nom">'+esc(g.nombre)+'</div><div class="meta">'+(g.dni?esc(g.dni):'sin DNI')+(g.llego?(' · llegó '+esc(g.hora)):'')+'</div></div><button class="chk">'+(g.llego?'✓':'')+'</button></div>';
       }).join('');
