@@ -121,11 +121,16 @@
     </section>
   </sc-if>
 
-  <section id="radio" class="cc-texture-1" data-screen-label="Radio Chez" style="position:relative;isolation:isolate;scroll-margin-top:var(--header-height);padding:clamp(44px,7vw,96px) 0">
+  <style>
+    #radio details > summary{list-style:none}
+    #radio details > summary::-webkit-details-marker{display:none}
+    #radio details[open] .cc-radio-list__chev{transform:rotate(180deg)}
+  </style>
+  <section id="radio" class="cc-texture-1" data-screen-label="Radio Chez" style="position:relative;isolation:isolate;scroll-margin-top:var(--header-height);padding:clamp(28px,3.5vw,52px) 0">
     <div aria-hidden="true" style="position:absolute;inset:0;z-index:-1;background:rgba(36,0,0,.66)"></div>
     <div style="box-sizing:border-box;width:100%;max-width:calc(1200px + 2 * var(--page-margin));margin:0 auto;padding:0 var(--page-margin);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(36px,4.5vw,64px)">
-      <div style="flex:1 1 300px;max-width:420px;min-width:0;margin:0 auto;display:flex;align-items:center;gap:18px">
-        <div style="flex:0 0 clamp(148px, calc((100vw - 720.5px) * 999), 100%);min-width:0">
+      <div style="flex:0 0 auto;max-width:150px;min-width:0;margin:0;display:flex;align-items:center;gap:18px">
+        <div style="flex:0 0 120px;width:120px;min-width:0">
           <sc-if value="{{ deckPlato }}" hint-placeholder-val="{{ true }}">
             <div style="position:relative;width:100%;perspective:1800px">
               <div style="position:relative;transform:{{ deckTilt }};transform-origin:50% 55%;transition:transform var(--dur-reveal) var(--ease-velvet)">
@@ -232,8 +237,14 @@
       </div>
 
       <div style="flex:1.15 1 340px;min-width:0;display:flex;flex-direction:column">
+        <details class="cc-radio-list">
+          <summary style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 6px;border-bottom:1px solid var(--border-subtle);font-family:var(--font-sans);color:var(--color-champagne);letter-spacing:.14em;text-transform:uppercase;font-size:13px">
+            <span>Ver lista de temas</span>
+            <span class="cc-radio-list__chev" aria-hidden="true" style="display:inline-block;transition:transform var(--dur-base) var(--ease-velvet)">▾</span>
+          </summary>
+          <div style="margin-top:10px">
         <x-import component-from-global-scope="ChezClubDesignSystem_718b94.Tabs" items="{{ sideTabs }}" value="{{ side }}" on-change="{{ setSide }}" aria-label="Lados del disco" hint-size="100%,42px"></x-import>
-        <div ref="{{ listRef }}" style="position:relative;max-height:clamp(288px,30vw,384px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--color-champagne-hair) transparent">
+        <div ref="{{ listRef }}" style="position:relative;max-height:clamp(220px,26vw,300px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--color-champagne-hair) transparent">
           <sc-for list="{{ trackRows }}" as="t" hint-placeholder-count="8">
             <button type="button" data-idx="{{ t.i }}" onClick="{{ pickTrack }}" aria-label="{{ t.aria }}" aria-current="{{ t.ariaCur }}" style="box-sizing:border-box;width:100%;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:11px 6px;margin:0;border:0;border-bottom:1px solid var(--border-subtle);background:{{ t.bg }};color:var(--text-primary);font-family:var(--font-sans);text-align:left;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-velvet)" style-hover="background:rgba(241,222,208,.06)">
               <span style="display:flex;align-items:center;height:18px">
@@ -252,6 +263,8 @@
             </button>
           </sc-for>
         </div>
+          </div>
+        </details>
       </div>
     </div>
   </section>
