@@ -128,9 +128,9 @@
   </style>
   <section id="radio" class="cc-texture-1" data-screen-label="Radio Chez" style="position:relative;isolation:isolate;scroll-margin-top:var(--header-height);padding:clamp(20px,2.5vw,36px) 0">
     <div aria-hidden="true" style="position:absolute;inset:0;z-index:-1;background:rgba(36,0,0,.66)"></div>
-    <div style="box-sizing:border-box;width:100%;max-width:calc(1200px + 2 * var(--page-margin));margin:0 auto;padding:0 var(--page-margin);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(36px,4.5vw,64px)">
-      <div style="flex:0 0 auto;max-width:150px;min-width:0;margin:0;display:flex;align-items:center;gap:18px">
-        <div style="flex:0 0 120px;width:120px;min-width:0">
+    <div style="box-sizing:border-box;width:100%;max-width:calc(1200px + 2 * var(--page-margin));margin:0 auto;padding:0 var(--page-margin);display:flex;flex-direction:column;gap:clamp(20px,2.5vw,32px)">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:clamp(20px,3vw,40px)">
+        <div style="flex:0 0 auto;width:clamp(150px,20vw,200px);min-width:0">
           <sc-if value="{{ deckPlato }}" hint-placeholder-val="{{ true }}">
             <div style="position:relative;width:100%;perspective:1800px">
               <div style="position:relative;transform:{{ deckTilt }};transform-origin:50% 55%;transition:transform var(--dur-reveal) var(--ease-velvet)">
@@ -187,22 +187,10 @@
             </div>
           </sc-if>
         </div>
-        <sc-if value="{{ radioHeadNarrow }}" hint-placeholder-val="{{ false }}">
-          <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px">
-            <span class="cc-script" style="font-size:28px;color:var(--text-secondary)">Deslizá escuchando</span>
-            <h2 style="margin:0;line-height:0"><img src="assets/logos/radio-chez-champagne.png" alt="Radio Chez" width="2248" height="1124" style="display:block;width:100%;max-width:210px;height:auto"></h2>
-          </div>
-        </sc-if>
-      </div>
-
-      <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:clamp(10px,1.4vw,14px)">
-        <sc-if value="{{ radioHeadWide }}" hint-placeholder-val="{{ true }}">
-          <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
-            <h2 style="margin:0;line-height:0"><img src="assets/logos/radio-chez-champagne.png" alt="Radio Chez" width="2248" height="1124" style="display:block;width:clamp(150px,15vw,182px);height:auto"></h2>
-            <span class="cc-script" style="font-size:clamp(24px,2.4vw,30px);color:var(--text-secondary)">Deslizá escuchando</span>
-          </div>
-        </sc-if>
-        <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+        <h2 style="margin:0;line-height:0;flex:0 0 auto"><img src="assets/logos/radio-chez-champagne.png" alt="Radio Chez" width="2248" height="1124" style="display:block;width:clamp(140px,14vw,172px);height:auto"></h2>
+        <span class="cc-script" style="flex:0 0 auto;font-size:clamp(22px,2.2vw,28px);color:var(--text-secondary)">Deslizá escuchando</span>
+        <div style="flex:1 1 320px;min-width:260px;display:flex;flex-direction:column;gap:clamp(10px,1.4vw,14px)">
+          <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
           <div style="display:flex">
             <x-import component-from-global-scope="ChezClubDesignSystem_718b94.Badge" tone="{{ npTone }}" hint-size="96px,28px">{{ npBadge }}</x-import>
           </div>
@@ -234,12 +222,12 @@
           <span class="cc-caption">Suenan adelantos de 30 segundos.</span>
           <x-import component-from-global-scope="ChezClubDesignSystem_718b94.Button" variant="link" size="sm" href="https://open.spotify.com/playlist/1fCs5BaFTsu6lWLYqz7fan" target="_blank" rel="noopener" icon-right="arrow-up-right" hint-size="150px,32px">Abrir en Spotify</x-import>
         </div>
+        </div>
       </div>
-
-      <div style="flex:1.15 1 340px;min-width:0;display:flex;flex-direction:column">
+      <div style="min-width:0">
         <details class="cc-radio-list">
           <summary style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 6px;border-bottom:1px solid var(--border-subtle);font-family:var(--font-sans);color:var(--color-champagne);letter-spacing:.14em;text-transform:uppercase;font-size:13px">
-            <span>Ver lista de temas</span>
+            <span>Ver lista de canciones</span>
             <span class="cc-radio-list__chev" aria-hidden="true" style="display:inline-block;transition:transform var(--dur-base) var(--ease-velvet)">▾</span>
           </summary>
           <div style="margin-top:10px">
@@ -1137,7 +1125,7 @@ class Component extends DCLogic {
 
   resume() {
     const a = this.audio;
-    if (!a || this.state.idx < 0) { this.playIdx(0); return; }
+    if (!a || this.state.idx < 0) { this.playIdx(Math.floor(Math.random() * NT)); return; }
     if (a.error) { this.playIdx(this.state.idx); return; }
     this.setState({ loading: true, radioErr: '' });
     const p = a.play();
@@ -1332,7 +1320,7 @@ class Component extends DCLogic {
     if (s.playing) { npBadge = 'Sonando'; npTone = 'live'; }
     else if (s.loading) { npBadge = 'Poniendo el disco'; npTone = 'muted'; }
     else if (s.started) { npBadge = 'En pausa'; npTone = 'muted'; }
-    else { npBadge = NT + ' temas'; npTone = 'accent'; }
+    else { npBadge = NT + ' canciones'; npTone = 'accent'; }
     const playAria = spinning ? 'Pausar' : s.started ? 'Seguir escuchando' : 'Poner el disco';
     const miniEnabled = p.miniTocadiscos !== false;
     const miniOn = miniEnabled && s.started && !s.radioIn && !s.menu;
