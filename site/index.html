@@ -1482,14 +1482,29 @@ class Component extends DCLogic {
   <script>
   // Chez: fondo transparente en los logos de "Marcas aliadas" (slots con shadow DOM abierto)
   (function(){
+    var LINKS={'marca-1':'https://www.instagram.com/stellaartois.ar/','marca-2':'https://www.instagram.com/michelobultra.ar/','marca-3':'https://www.instagram.com/jagermeister_ar/','marca-4':'https://www.instagram.com/skyyvodkaargentina/'};
+    var NAMES={'marca-1':'Stella Artois','marca-2':'Michelob Ultra','marca-3':'Jägermeister','marca-4':'SKYY Vodka'};
     function fix(){
       document.querySelectorAll('#marcas image-slot').forEach(function(el){
-        var sr = el.shadowRoot; if(!sr) return;
-        if(sr.querySelector('style[data-chez-frame]')) return;
-        var st = document.createElement('style');
-        st.setAttribute('data-chez-frame','');
-        st.textContent = '.frame{background:transparent !important}';
-        sr.appendChild(st);
+        var sr = el.shadowRoot;
+        if(sr && !sr.querySelector('style[data-chez-frame]')){
+          var st = document.createElement('style');
+          st.setAttribute('data-chez-frame','');
+          st.textContent = '.frame{background:transparent !important}';
+          sr.appendChild(st);
+        }
+        if(el.getAttribute('data-chez-link')) return;
+        var url = LINKS[el.id]; if(!url) return;
+        el.setAttribute('data-chez-link','1');
+        el.style.cursor = 'pointer';
+        if(!el.closest('[aria-hidden="true"]')){
+          el.setAttribute('role','link');
+          el.setAttribute('tabindex','0');
+          el.setAttribute('aria-label','Instagram de ' + (NAMES[el.id]||'la marca'));
+        }
+        var go = function(){ window.open(url,'_blank','noopener'); };
+        el.addEventListener('click', go);
+        el.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } });
       });
     }
     if(window.customElements && customElements.whenDefined){
