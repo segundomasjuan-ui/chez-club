@@ -1479,5 +1479,29 @@ class Component extends DCLogic {
   }
 }
 </script>
+  <script>
+  // Chez: fondo transparente en los logos de "Marcas aliadas" (slots con shadow DOM abierto)
+  (function(){
+    function fix(){
+      document.querySelectorAll('#marcas image-slot').forEach(function(el){
+        var sr = el.shadowRoot; if(!sr) return;
+        if(sr.querySelector('style[data-chez-frame]')) return;
+        var st = document.createElement('style');
+        st.setAttribute('data-chez-frame','');
+        st.textContent = '.frame{background:transparent !important}';
+        sr.appendChild(st);
+      });
+    }
+    if(window.customElements && customElements.whenDefined){
+      customElements.whenDefined('image-slot').then(function(){ fix(); setTimeout(fix,300); setTimeout(fix,1500); });
+    }
+    document.addEventListener('DOMContentLoaded', fix);
+    try{
+      var mo = new MutationObserver(fix);
+      mo.observe(document.documentElement,{childList:true,subtree:true});
+      setTimeout(function(){ mo.disconnect(); }, 8000);
+    }catch(e){}
+  })();
+  </script>
 </body>
 </html>
