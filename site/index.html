@@ -411,6 +411,7 @@
                 <x-import component-from-global-scope="ChezClubDesignSystem_718b94.Tag" selected="{{ nt.sel }}" on-click="{{ nt.pick }}" hint-size="96px,36px">{{ nt.short }}</x-import>
               </sc-for>
               <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary);cursor:pointer">Otra fecha<input type="date" value="{{ customDate }}" min="{{ todayIso }}" onChange="{{ setCustomDate }}" style="background:var(--color-velvet-raised);color:var(--color-champagne);border:1px solid var(--color-champagne);border-radius:10px;padding:8px 12px;font:inherit;color-scheme:dark"></label>
+              <sc-if value="{{ customClosed }}" hint-placeholder-val="{{ false }}"><span style="flex-basis:100%;font-size:12px;color:var(--color-champagne)">Esa noche estamos cerrados. Reabrimos el 15 de enero.</span></sc-if>
             </div>
           </div>
           <x-import component-from-global-scope="ChezClubDesignSystem_718b94.Stepper" label="Personas" value="{{ personas }}" min="{{ 1 }}" max="{{ 10 }}" on-change="{{ setPersonas }}" unit="{{ personasUnit }}" hint-size="100%,86px"></x-import>
@@ -952,14 +953,19 @@ const isoOf = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2
 const longDate = (d) => DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()];
 const shortDate = (d) => DIAS_C[d.getDay()] + ' ' + d.getDate() + ' ' + MESES_C[d.getMonth()];
 
+function nightClosed(d) {
+  const iso = isoOf(d);
+  // Cierre de verano: este finde solo sabado (26/12 cerrado); cerrado del 28/12 al 15/01, reabre 16/01
+  return iso === '2026-12-25' || (iso >= '2026-12-27' && iso <= '2027-01-14');
+}
 function computeNights(now) {
   // La noche pertenece al día en que empieza: el viernes abre el sábado a las 00:30.
   const b = new Date(now.getTime() - 6 * 3600000);
   const day0 = new Date(b.getFullYear(), b.getMonth(), b.getDate());
   const list = [];
-  for (let i = 0; list.length < 4 && i < 21; i++) {
+  for (let i = 0; list.length < 4 && i < 60; i++) {
     const x = new Date(day0.getFullYear(), day0.getMonth(), day0.getDate() + i);
-    if (x.getDay() === 5 || x.getDay() === 6) list.push(x);
+    if ((x.getDay() === 5 || x.getDay() === 6) && !nightClosed(x)) list.push(x);
   }
   const f = list[0];
   const openStart = new Date(f.getFullYear(), f.getMonth(), f.getDate() + 1, 0, 30);
@@ -1389,7 +1395,8 @@ class Component extends DCLogic {
       c50: money(m.precio * 0.5),
       nights: nights.map((d, i) => ({ short: shortDate(d), sel: !s.custom && i === s.noche, pick: () => this.setState({ noche: i, custom: '' }) })),
       customDate: s.custom,
-      setCustomDate: (e) => this.setState({ custom: (e && e.target ? e.target.value : e) || '' }),
+      customClosed: !!s.customClosed,
+      setCustomDate: (e) => { const v = (e && e.target ? e.target.value : e) || ''; if (v && nightClosed(new Date(v + 'T12:00:00'))) this.setState({ custom: '', customClosed: true }); else this.setState({ custom: v, customClosed: false }); },
       todayIso: isoOf(new Date()),
       personas: pers,
       setPersonas: (v) => this.setState({ personas: v }),
